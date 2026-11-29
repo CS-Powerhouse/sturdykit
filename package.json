@@ -1,0 +1,23 @@
+{
+  "name": "sturdykit",
+  "version": "0.1.0",
+  "description": "Small, dependency-free building blocks for local apps: whole-file atomic writes that survive Windows rename refusals, a KEY=VALUE env-file reader, and loopback host checks. The JS twin of the sturdykit Python package.",
+  "license": "MIT",
+  "type": "module",
+  "main": "js/src/index.mjs",
+  "exports": {
+    ".": "./js/src/index.mjs",
+    "./atomicFile": "./js/src/atomicFile.mjs",
+    "./envFile": "./js/src/envFile.mjs",
+    "./loopback": "./js/src/loopback.mjs"
+  },
+  "files": [
+    "js/src"
+  ],
+  "scripts": {
+    "test": "node --test js/tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

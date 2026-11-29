@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sturdykit"
+version = "0.1.0"
+description = "Small, standard-library-only building blocks for local apps: windowless subprocesses, whole-file atomic writes, libpq DSN strings, a KEY=VALUE env-file reader, loopback host checks and a git checkout's branch and commit read off disk."
+requires-python = ">=3.11"
+license = {text = "MIT"}
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+sturdykit = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Test src/, never an installed copy.
+pythonpath = ["src"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
