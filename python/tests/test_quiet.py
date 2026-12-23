@@ -37,8 +37,8 @@ def test_a_caller_flag_is_kept(seen: dict[str, Any]) -> None:
 
 
 def test_every_other_keyword_passes_through(seen: dict[str, Any]) -> None:
-    quiet.run(["x"], stdout=subprocess.PIPE, timeout=5, check=True)
-    assert (seen["stdout"], seen["timeout"], seen["check"]) == (subprocess.PIPE, 5, True)
+    quiet.run(["x"], stdout=subprocess.PIPE, cwd="here", check=True)
+    assert (seen["stdout"], seen["cwd"], seen["check"]) == (subprocess.PIPE, "here", True)
     assert "encoding" not in seen
 
 

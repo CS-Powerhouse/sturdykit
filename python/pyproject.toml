@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sturdykit"
-version = "0.1.0"
+version = "0.1.1"
 description = "Small, standard-library-only building blocks for local apps: windowless subprocesses, whole-file atomic writes, libpq DSN strings, a KEY=VALUE env-file reader, loopback host checks and a git checkout's branch and commit read off disk."
 requires-python = ">=3.11"
 license = {text = "MIT"}

@@ -6,7 +6,7 @@ slightly wrong. Python and JavaScript halves, one version, the same behavior.
 
 | Module | Python | JavaScript | What it answers |
 |---|---|---|---|
-| `quiet` | `sturdykit.quiet` (`run`, `popen`, `NO_WINDOW`, `NEW_PROCESS_GROUP`) | none | A child process with no console window on Windows, and UTF-8 text output |
+| `quiet` | `sturdykit.quiet` (`run`, `popen`, `stop_and_collect`, `NO_WINDOW`, `NEW_PROCESS_GROUP`) | none | A child process with no console window on Windows, UTF-8 text output, and a `timeout` that holds even when a grandchild keeps the output open |
 | `atomic_file` | `sturdykit.atomic_file` (`AtomicFile`, `write_text`, `write_json`, `write_bytes`, `RETRY_DELAYS_SECONDS`) | `sturdykit/atomicFile` (`writeTextAtomic`, `writeJsonAtomic`, `writeBytesAtomic`, `renameRetrying`) | A file written whole: a partial of its own, flushed, renamed into place, a refused Windows rename tried again |
 | `env_file` | `sturdykit.env_file` (`EnvFileReader`) | `sturdykit/envFile` (`readEnvFile`) | A `KEY=VALUE` file read the way python-dotenv reads it, with no dependency |
 | `loopback` | `sturdykit.loopback` (`LOOPBACK_HOSTS`, `LOCAL_HOST`, `is_loopback`, `local_origin`) | `sturdykit/loopback` (`LOOPBACK_HOSTS`, `isLoopback`, `localOrigin`) | Whether a host is this machine, in every spelling |

@@ -1,6 +1,6 @@
 {
   "name": "sturdykit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Small, dependency-free building blocks for local apps: whole-file atomic writes that survive Windows rename refusals, a KEY=VALUE env-file reader, and loopback host checks. The JS twin of the sturdykit Python package.",
   "license": "MIT",
   "type": "module",
