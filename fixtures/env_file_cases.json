@@ -1,0 +1,32 @@
+[
+  {
+    "name": "a byte order mark is not part of the first key",
+    "content": "\ufeffFIRST=one\r\nSECOND=two\r\n",
+    "expected": { "FIRST": "one", "SECOND": "two" }
+  },
+  {
+    "name": "a byte order mark before a comment line",
+    "content": "\ufeff# comment\nFIRST=one\n",
+    "expected": { "FIRST": "one" }
+  },
+  {
+    "name": "LF, CRLF and a lone CR each end a line",
+    "content": "A=1\nB=2\r\nC=3\rD=4",
+    "expected": { "A": "1", "B": "2", "C": "3", "D": "4" }
+  },
+  {
+    "name": "U+2028, U+2029 and U+0085 stay inside an unquoted value",
+    "content": "A=x\u2028y\nB=x\u2029y\nC=x\u0085y\n",
+    "expected": { "A": "x\u2028y", "B": "x\u2029y", "C": "x\u0085y" }
+  },
+  {
+    "name": "U+2028 and U+0085 stay inside a quoted value",
+    "content": "A='x\u2028y'\nB=\"x\u0085y\"\n",
+    "expected": { "A": "x\u2028y", "B": "x\u0085y" }
+  },
+  {
+    "name": "other control characters do not end a line",
+    "content": "A=x\u000by\nB=x\u000cy\nC=x\u001cy\n",
+    "expected": { "A": "x\u000by", "B": "x\u000cy", "C": "x\u001cy" }
+  }
+]

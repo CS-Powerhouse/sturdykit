@@ -1,9 +1,10 @@
 /**
  * Reads a `KEY=VALUE` login file; the JS twin of sturdykit.env_file, with the
- * same rules: blank and `#` lines skipped, an optional `export ` dropped, a
- * single- or double-quoted value taken up to its closing quote (double quotes
- * unescape `\"`, `\\` and `\n`), and an unquoted value stripped with anything
- * from ` #` onward treated as a comment. Nothing here logs a value.
+ * same rules: a leading byte order mark skipped, lines ended at LF, CRLF or CR
+ * only, blank and `#` lines skipped, an optional `export ` dropped, a single-
+ * or double-quoted value taken up to its closing quote (double quotes unescape
+ * `\"`, `\\` and `\n`), and an unquoted value stripped with anything from ` #`
+ * onward treated as a comment. Nothing here logs a value.
  */
 import { readFileSync } from 'node:fs';
 
@@ -13,7 +14,7 @@ const DOUBLE_QUOTE_ESCAPES = { '"': '"', '\\': '\\', n: '\n' };
 /** Every key the file sets. Throws the filesystem error when it cannot be read. */
 export function readEnvFile(file) {
   const values = {};
-  for (const line of readFileSync(file, 'utf-8').split(/\r?\n/)) {
+  for (const line of readFileSync(file, 'utf-8').split(/\r\n?|\n/)) {
     const entry = parseLine(line);
     if (entry) values[entry[0]] = entry[1];
   }

@@ -1,10 +1,14 @@
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import pytest
 
 from sturdykit.env_file import EnvFileReader
+
+# The JS twin's test reads the same cases, so both readers are fed the same bytes.
+_SHARED_CASES = json.loads((Path(__file__).parents[2] / "fixtures" / "env_file_cases.json").read_text(encoding="utf-8"))
 
 
 def _read(tmp_path: Path, text: str) -> dict[str, str]:
@@ -46,6 +50,13 @@ def test_quotes_export_and_inline_comments(tmp_path: Path) -> None:
 
 def test_an_empty_value_is_empty(tmp_path: Path) -> None:
     assert _read(tmp_path, "POSTGRES_PASSWORD=\n") == {"POSTGRES_PASSWORD": ""}
+
+
+@pytest.mark.parametrize("case", _SHARED_CASES, ids=[case["name"] for case in _SHARED_CASES])
+def test_a_shared_case_reads_the_same_as_in_js(tmp_path: Path, case: dict) -> None:
+    path = tmp_path / "login.env"
+    path.write_bytes(case["content"].encode("utf-8"))
+    assert EnvFileReader(path).read() == case["expected"]
 
 
 def test_a_missing_file_raises(tmp_path: Path) -> None:

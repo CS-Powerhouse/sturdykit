@@ -4,6 +4,8 @@ Login and settings files written by tools and by hand hold comment lines, plain
 `KEY=value` lines and sometimes a quoted value. This package takes no
 dependency, so it carries the subset of python-dotenv such files actually use:
 
+- a leading byte order mark, which some Windows editors save, is skipped;
+- a line ends at LF, CRLF or CR only, so U+2028 and the like stay inside a value;
 - blank lines and `#` comment lines are skipped, and so is a line with no `=`;
 - an optional leading `export ` is dropped;
 - a value in single or double quotes is taken up to its closing quote, and a
@@ -31,7 +33,8 @@ class EnvFileReader:
     def read(self) -> dict[str, str]:
         """Every key the file sets. Raises `OSError` when the file cannot be read; the caller words why it matters."""
         values: dict[str, str] = {}
-        for line in self._path.read_text(encoding="utf-8").splitlines():
+        # Reading as text turns CRLF and CR into LF. `splitlines` would also cut a value at U+2028 and others.
+        for line in self._path.read_text(encoding="utf-8-sig").split("\n"):
             entry = self._parse_line(line)
             if entry is not None:
                 values[entry[0]] = entry[1]
