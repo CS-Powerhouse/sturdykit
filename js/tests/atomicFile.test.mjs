@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { rename } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 import { RENAME_RETRY_DELAYS_MS, writeBytesAtomic, writeJsonAtomic, writeTextAtomic } from '../src/atomicFile.mjs';
+import { scratchFolders } from './scratch.mjs';
 
-const scratch = () => mkdtempSync(path.join(tmpdir(), 'sturdykit-atomic-'));
+const scratch = scratchFolders('atomic');
 const partials = (folder) => readdirSync(folder).filter((name) => name.endsWith('.partial'));
 const refusal = (code) => Object.assign(new Error(code), { code });
 

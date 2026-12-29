@@ -1,12 +1,15 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 import { readEnvFile } from '../src/envFile.mjs';
+import { scratchFolders } from './scratch.mjs';
+
+const scratch = scratchFolders('env');
 
 test('env files parse with the same rules as the Python twin', () => {
-  const file = path.join(mkdtempSync(path.join(tmpdir(), 'sturdykit-env-')), 'x.env');
+  const file = path.join(scratch(), 'x.env');
   writeFileSync(file, [
     '# comment', 'export A=plain', "B='single # not a comment'", 'C="double \\"escaped\\" \\\\ end" trailing',
     'D=value # a comment', 'E=value#not-a-comment', '  F  =  spaced  ', 'no equals sign', '',
@@ -21,7 +24,7 @@ const SHARED_CASES = JSON.parse(readFileSync(new URL('../../fixtures/env_file_ca
 
 for (const { name, content, expected } of SHARED_CASES) {
   test(`same as Python: ${name}`, () => {
-    const file = path.join(mkdtempSync(path.join(tmpdir(), 'sturdykit-env-')), 'x.env');
+    const file = path.join(scratch(), 'x.env');
     writeFileSync(file, Buffer.from(content, 'utf-8'));
     assert.deepEqual(readEnvFile(file), expected);
   });
